@@ -10,7 +10,7 @@ Host the folder as-is on any static host (Netlify, Vercel, Cloudflare Pages).
 ## Before running ads
 - [ ] `config.js`: GoHighLevel webhook URL, Meta Pixel ID, privacy policy URL
 - [ ] Send a test lead and confirm it arrives in GoHighLevel
-- [ ] Get permission to use the customer review quote
+- [ ] Get permission to show the customer reviews (copied from the Google Business Profile; the "5.0, 10 reviews" count is typed in and will not update itself)
 - [ ] Confirm the before/after pair shows the same pool
 
 Confirmed: phone (530) 441-2230, CSLB #1112947, and use of the photos from blkstonepools.com.
