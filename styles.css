@@ -23,9 +23,9 @@ header{padding-top:22px;text-align:center}
 .progress i{flex:1;height:6px;border-radius:4px;background:var(--line)}
 .progress i.on{background:var(--accent)}
 
-h1{font-weight:700;font-size:clamp(22px,6vw,30px);line-height:1.15;letter-spacing:-.025em;outline:none;text-transform:capitalize;text-wrap:balance}
+h1{font-weight:700;font-size:clamp(22px,6vw,30px);line-height:1.15;letter-spacing:-.025em;outline:none;text-transform:capitalize;text-wrap:balance;text-align:center}
 h2{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin:24px 0 10px}
-.sub{color:var(--mute);margin:14px 0 18px}
+.sub{color:var(--mute);margin:14px 0 18px;text-align:center;text-wrap:balance}
 .sub b{color:#0b7480;font-weight:700}
 .step:not([hidden]){animation:in .3s ease both}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
