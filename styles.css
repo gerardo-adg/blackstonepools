@@ -47,12 +47,14 @@ button{cursor:pointer}
 .back{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;padding:8px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-label{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-top:12px}
+/* Contact fields: underline only */
+label{display:block;margin-top:20px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
 label em{font-style:normal;font-weight:300}
-input:not([type=checkbox]){display:block;width:100%;margin-top:6px;padding:14px;font-size:16px;color:var(--ink);background:#f3f7f8;border:2px solid var(--line);border-radius:10px}
-input:focus{border-color:var(--accent);outline:none}
-input[aria-invalid=true]{border-color:#b3261e}
-.consent{display:flex;gap:10px;font-weight:400;font-size:12px;line-height:1.4;margin-top:16px}
+input:not([type=checkbox]){display:block;width:100%;margin-top:6px;padding:6px 0 10px;font-size:20px;font-weight:700;color:var(--ink);background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0}
+input:not([type=checkbox]):focus{border-bottom:4px solid var(--teal);padding-bottom:8px;outline:none}
+input:not([type=checkbox])[aria-invalid=true]{border-bottom-color:#b3261e}
+label:has([aria-invalid=true]){color:#b3261e}
+.consent{display:flex;gap:10px;text-transform:none;letter-spacing:0;font-weight:400;font-size:12px;line-height:1.4;margin-top:16px}
 .consent input{flex:none;width:18px;height:18px;accent-color:var(--accent)}
 .error{color:#b3261e;margin-top:12px;font-size:14px}
 .preview{border:1px dashed var(--accent);border-radius:8px;padding:10px 12px;font-size:13px}
