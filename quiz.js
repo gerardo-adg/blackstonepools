@@ -27,10 +27,13 @@
     steps.forEach((s) => (s.hidden = +s.dataset.step !== n));
     const bar = $("#progress");
     bar.hidden = n > 3;
+    $("#hero").hidden = n > 3;
     bar.setAttribute("aria-valuenow", Math.min(n, 3));
     $("#stepLabel").textContent = `Step ${Math.min(n, 3)} of 3`;
     bar.querySelectorAll("i").forEach((el, i) => el.classList.toggle("on", i < n));
-    scrollTo(0, 0);
+    // From step 2 on, start at the form so phones don't show the headline again
+    if (n === 2 || n === 3) $(".card").scrollIntoView();
+    else scrollTo(0, 0);
     steps[n - 1].querySelector("h1").focus({ preventScroll: true });
   }
   const go = (n) => { history.pushState({ step: n }, ""); show(n); };
@@ -42,7 +45,7 @@
   document.querySelectorAll(".back").forEach((b) => b.addEventListener("click", () => history.back()));
 
   function setConditions() {
-    const build = answers.project === "New custom pool";
+    const build = answers.project === "New build";
     $("#conditionTitle").textContent = build ? "What's in the backyard now?" : "What shape is your pool in?";
     const box = $('[data-q="condition"]');
     box.replaceChildren(...conditions[build ? "build" : "pool"].map((v) => {

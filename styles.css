@@ -1,67 +1,72 @@
 @font-face{font-family:"Inter Tight";src:url("assets/inter-tight.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
-:root{--ink:#040b10;--panel:#0c1a22;--line:#1f333d;--teal:#42e6f5;--blue:#2b8fe0;--text:#fff;--mute:#aebcc3;
+:root{--teal:#42e6f5;--accent:#14a9bb;--ink:#0a141a;--mute:#52636b;--line:#d5dfe3;
   /* Reel lettering: Helvetica Neue on Apple devices, Inter Tight everywhere else */
   --font:"Helvetica Neue","Inter Tight",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{background:var(--ink);color:var(--text);font:400 16px/1.45 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,11,16,.78),rgba(4,11,16,.93) 45%,var(--ink) 85%),url("assets/hero.webp") center/cover}
-header,main,footer{width:100%;max-width:560px;margin:0 auto;padding-left:20px;padding-right:20px}
+body{background:#000;color:#fff;font:400 16px/1.45 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
+header,main,footer{width:100%;max-width:680px;margin:0 auto;padding-left:20px;padding-right:20px}
 header{padding-top:22px;text-align:center}
-.logo{width:170px;height:auto}
+.logo{width:200px;height:auto}
 
-.progress{margin:18px 0 22px}
-[data-step="4"]{padding-top:24px}
-.progress span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.progress div{display:flex;gap:6px;margin-top:8px}
-.progress i{flex:1;height:3px;border-radius:2px;background:var(--line)}
-.progress i.on{background:var(--teal)}
+.hero{text-align:center;margin:28px 0 26px}
+.hero p{font-weight:700;font-size:18px}
+.big{font-weight:300;text-transform:uppercase;letter-spacing:-.035em;line-height:1.02;font-size:clamp(26px,7vw,42px);margin:10px 0 14px}
+.big strong{display:block;font-weight:700;color:var(--teal)}
+.hero .lede{font-weight:400;font-size:16px;color:#aebcc3}
 
-/* Headline style from the reels: light caps, heavy last line, short blue rule */
-h1{font-weight:300;text-transform:uppercase;font-size:clamp(29px,8.6vw,46px);line-height:1.02;letter-spacing:-.035em;outline:none}
-h1 strong{display:block;font-weight:700}
-h1::after{content:"";display:block;width:44%;height:3px;background:var(--blue);margin-top:12px}
+.card{background:#fff;color:var(--ink);border-radius:24px;padding:26px 20px}
+.progress{display:flex;margin-bottom:22px}
+.progress span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.progress div{display:flex;gap:6px;flex:1}
+.progress i{flex:1;height:6px;border-radius:4px;background:var(--line)}
+.progress i.on{background:var(--accent)}
+
+h1{font-weight:700;font-size:clamp(22px,6vw,30px);line-height:1.15;letter-spacing:-.025em;outline:none}
 h2{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin:24px 0 10px}
 .sub{color:var(--mute);margin:14px 0 18px}
-.sub b{color:var(--teal);font-weight:500}
+.sub b{color:#0b7480;font-weight:700}
 .step:not([hidden]){animation:in .3s ease both}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.step:not([hidden]){animation:none}}
 
 button,input,.cta{font:inherit;color:inherit}
 button{cursor:pointer}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cards button{background:var(--panel);border:2px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
-.cards img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.cards span{padding:10px 12px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15}
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.chips button{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:13px 10px;min-height:52px;font-size:15px;line-height:1.2}
-.cards button:hover,.chips button:hover{border-color:var(--blue)}
-.cards button[aria-pressed=true],.chips button[aria-pressed=true]{border-color:var(--teal);background:#0f2d36}
+
+/* Choices: bold list with thin dividers */
+.list{border-top:2px solid var(--ink);margin-top:20px}
+h2+.list{margin-top:0}
+.list button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:20px 4px;text-align:left;text-transform:uppercase;font-weight:700;font-size:clamp(21px,6vw,30px);letter-spacing:-.035em;line-height:1.05}
+.list button::after{content:"→";flex:none;width:42px;height:42px;line-height:40px;text-align:center;border:1.5px solid var(--ink);border-radius:50%;font-weight:400;font-size:20px;letter-spacing:0;transition:.2s}
+.list button:hover::after,.list button[aria-pressed=true]::after{background:var(--ink);color:var(--teal)}
+/* Step 2: same list, smaller, with a tick instead of an arrow */
+.list.small button{padding:11px 4px;font-size:16px;letter-spacing:-.02em;min-height:52px}
+.list.small button::after{content:"";width:26px;height:26px;line-height:23px;font-size:14px}
+.list.small button[aria-pressed=true]::after{content:"✓"}
 
 .cta{display:block;width:100%;margin-top:22px;padding:17px;border:0;border-radius:10px;background:var(--teal);color:var(--ink);font-weight:700;text-transform:uppercase;text-align:center;text-decoration:none}
 .cta:disabled{opacity:.35;cursor:default}
 .back{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;padding:8px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 label{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-top:12px}
 label em{font-style:normal;font-weight:300}
-input:not([type=checkbox]){display:block;width:100%;margin-top:6px;padding:14px;font-size:16px;color:var(--text);background:var(--panel);border:2px solid var(--line);border-radius:10px}
-input:focus{border-color:var(--teal);outline:none}
-input[aria-invalid=true]{border-color:#ff7a7a}
+input:not([type=checkbox]){display:block;width:100%;margin-top:6px;padding:14px;font-size:16px;color:var(--ink);background:#f3f7f8;border:2px solid var(--line);border-radius:10px}
+input:focus{border-color:var(--accent);outline:none}
+input[aria-invalid=true]{border-color:#b3261e}
 .consent{display:flex;gap:10px;font-weight:400;font-size:12px;line-height:1.4;margin-top:16px}
-.consent input{flex:none;width:18px;height:18px;accent-color:var(--teal)}
-.error{color:#ff9c9c;margin-top:12px;font-size:14px}
-.preview{border:1px dashed var(--teal);border-radius:8px;padding:10px 12px;font-size:13px}
+.consent input{flex:none;width:18px;height:18px;accent-color:var(--accent)}
+.error{color:#b3261e;margin-top:12px;font-size:14px}
+.preview{border:1px dashed var(--accent);border-radius:8px;padding:10px 12px;font-size:13px}
 
-blockquote{margin-top:24px;border-left:3px solid var(--blue);padding-left:14px;font-weight:300;font-size:20px}
+blockquote{margin-top:24px;border-left:3px solid var(--accent);padding-left:14px;font-weight:300;font-size:20px}
 cite{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:4px}
 .trust{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:22px;font-size:13px;color:var(--mute)}
-.trust li::before{content:"✓ ";color:var(--teal)}
+.trust li::before{content:"✓ ";color:var(--accent)}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ba figure{position:relative}
 .ba img{width:100%;height:auto;display:block;border-radius:10px}
-figcaption{position:absolute;left:8px;bottom:8px;background:var(--ink);padding:3px 8px;border-radius:5px;font-size:11px;font-weight:700;text-transform:uppercase}
-footer{margin-top:36px;padding-bottom:28px;text-align:center;font-size:12px;color:var(--mute)}
+figcaption{position:absolute;left:8px;bottom:8px;background:var(--ink);color:#fff;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:700;text-transform:uppercase}
+footer{margin-top:36px;padding-bottom:28px;text-align:center;font-size:12px;color:#aebcc3}
 footer a{color:inherit}

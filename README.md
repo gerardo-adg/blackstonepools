@@ -1,6 +1,6 @@
 # Blackstone Pools quiz funnel
 
-Static 3-step quiz: project type, pool condition and timing, contact details, then a thank-you screen.
+Static 3-step quiz: service (resurface, remodel, new build, not sure), pool condition and timing, contact details, then a thank-you screen.
 
 ## Run it
     python3 -m http.server 8000
