@@ -65,21 +65,25 @@ label:has([aria-invalid=true]){color:#b3261e}
 .ba figcaption{position:absolute;left:8px;bottom:8px;background:var(--ink);color:#fff;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:700;text-transform:uppercase}
 /* Customer reviews, under the form */
 .work,.reviews{margin-top:44px;text-align:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-radius:18px;overflow:hidden}
-.grid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+/* Carousels: swipe on phones, arrows everywhere */
+.track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:18px}
+.track::-webkit-scrollbar{display:none}
+.track>*{flex:0 0 84%;scroll-snap-align:start}
+.track img{display:block;align-self:flex-start;min-width:0;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+@media (min-width:561px){.track>*{flex-basis:calc(50% - 5px)}}
+.arrows{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font-size:20px}
+.arrows button:disabled{opacity:.3;cursor:default}
 .work h2,.reviews h2{font-size:clamp(22px,6vw,30px);font-weight:700;text-transform:uppercase;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
 .work h2{margin-bottom:18px}
 .reviews h2{margin-bottom:0}
 .rating{margin:10px 0 18px;color:#aebcc3;font-size:14px}
 .rating b{color:#fff;font-size:20px}
 .stars{color:#fbbc04;letter-spacing:2px}
-.review{background:#fff;color:var(--ink);border-radius:18px;padding:18px 20px;margin-bottom:10px;text-align:left}
+.review{background:#fff;color:var(--ink);border-radius:18px;padding:18px 20px;text-align:left}
 .review blockquote{margin:8px 0 10px;font-size:15px}
 .review figcaption{font-size:13px;color:var(--mute)}
 .review figcaption b{color:var(--ink)}
-summary{display:block;cursor:pointer;list-style:none;border:2px solid #fff;border-radius:60px;padding:15px;font-weight:700;text-transform:uppercase;font-size:14px}
-summary::-webkit-details-marker{display:none}
-details[open] summary{display:none}
 footer{margin-top:36px;padding-bottom:28px;text-align:center;font-size:12px;color:#aebcc3}
 footer a{color:inherit}
 
