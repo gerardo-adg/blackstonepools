@@ -65,3 +65,6 @@ cite{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top
 figcaption{position:absolute;left:8px;bottom:8px;background:var(--ink);color:#fff;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:700;text-transform:uppercase}
 footer{margin-top:36px;padding-bottom:28px;text-align:center;font-size:12px;color:#aebcc3}
 footer a{color:inherit}
+
+/* Phones: smaller logo and tighter spacing so the headline and form sit higher */
+@media (max-width:560px){header{padding-top:14px}.logo{width:132px}.hero{margin:12px 0 20px}.hero p{font-size:16px}}
