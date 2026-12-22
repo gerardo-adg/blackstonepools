@@ -1,6 +1,6 @@
 @font-face{font-family:"Inter Tight";src:url("assets/inter-tight.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
-:root{--teal:#42e6f5;--accent:#14a9bb;--ink:#0a141a;--mute:#52636b;--line:#d5dfe3;--fill:#1173c7;
+:root{--teal:#42e6f5;--accent:#14a9bb;--ink:#0a141a;--mute:#52636b;--line:#d5dfe3;
   /* Reel lettering: Helvetica Neue on Apple devices, Inter Tight everywhere else */
   --font:"Helvetica Neue","Inter Tight",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -34,14 +34,14 @@ h2{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;
 button,input,.cta{font:inherit;color:inherit}
 button{cursor:pointer}
 
-/* Choices: pills that fill blue when picked */
+/* Choices: pills that fill with the logo turquoise when picked */
 .list{display:grid;gap:10px;margin-top:20px}
 .list button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:66px;padding:10px 10px 10px 24px;background:#fff;border:2px solid var(--ink);border-radius:60px;text-align:left;text-transform:capitalize;font-weight:700;font-size:clamp(17px,4.8vw,24px);letter-spacing:-.025em;line-height:1.1;transition:background .15s,color .15s,border-color .15s}
 .list button::after{content:"→";flex:none;width:42px;height:42px;line-height:40px;text-align:center;border:1.5px solid var(--ink);border-radius:50%;font-weight:400;font-size:20px;letter-spacing:0}
-.list button[aria-pressed=true],.list button:active{background:var(--fill);border-color:var(--fill);color:#fff}
-.list button[aria-pressed=true]::after,.list button:active::after{background:#fff;border-color:#fff;color:var(--fill)}
+.list button[aria-pressed=true],.list button:active{background:var(--teal);border-color:var(--teal);color:var(--ink)}
+.list button[aria-pressed=true]::after,.list button:active::after{background:var(--ink);border-color:var(--ink);color:var(--teal)}
 /* Hover only with a mouse, so a tap doesn't leave the next step looking pre-selected */
-@media (hover:hover){.list button:hover{border-color:var(--fill)}}
+@media (hover:hover){.list button:hover{border-color:var(--accent)}}
 
 .cta{display:block;width:100%;margin-top:22px;padding:17px;border:0;border-radius:10px;background:var(--teal);color:var(--ink);font-weight:700;text-transform:uppercase;text-align:center;text-decoration:none}
 .back{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;padding:8px}

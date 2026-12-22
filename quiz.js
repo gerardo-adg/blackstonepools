@@ -69,7 +69,7 @@
       group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === btn));
       // One question per step, so a tap moves straight on
       if (key === "project" && changed) setConditions();
-      // Hold briefly so the blue fill is seen; a second tap just replaces the choice
+      // Hold briefly so the turquoise fill is seen; a second tap just replaces the choice
       clearTimeout(advance);
       advance = setTimeout(() => go(current + 1), 350);
     });
