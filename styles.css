@@ -1,6 +1,6 @@
 @font-face{font-family:"Inter Tight";src:url("assets/inter-tight.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
-:root{--teal:#42e6f5;--accent:#14a9bb;--ink:#0a141a;--mute:#52636b;--line:#d5dfe3;
+:root{--teal:#42e6f5;--accent:#14a9bb;--ink:#0a141a;--mute:#52636b;--line:#d5dfe3;--fill:#1173c7;
   /* Reel lettering: Helvetica Neue on Apple devices, Inter Tight everywhere else */
   --font:"Helvetica Neue","Inter Tight",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -12,7 +12,7 @@ header{padding-top:22px;text-align:center}
 
 .hero{text-align:center;margin:28px 0 26px}
 .hero p{font-weight:700;font-size:18px}
-.big{font-weight:300;text-transform:capitalize;letter-spacing:-.035em;line-height:1.02;font-size:clamp(26px,7vw,42px);margin:10px 0 14px}
+.big{font-weight:300;text-transform:uppercase;letter-spacing:-.035em;line-height:1.02;font-size:clamp(26px,7vw,42px);margin:10px 0 14px}
 .big strong{display:block;text-wrap:balance;font-weight:700;color:var(--teal)}
 .hero .lede{font-weight:400;font-size:16px;color:#aebcc3}
 
@@ -34,13 +34,15 @@ h2{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;
 button,input,.cta{font:inherit;color:inherit}
 button{cursor:pointer}
 
-/* Choices: bold list with thin dividers */
-.list{border-top:2px solid var(--ink);margin-top:20px}
-.list button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:20px 4px;text-align:left;text-transform:capitalize;font-weight:700;font-size:clamp(17px,4.8vw,24px);letter-spacing:-.025em;line-height:1.05;min-height:76px}
-.list button::after{content:"→";flex:none;width:42px;height:42px;line-height:40px;text-align:center;border:1.5px solid var(--ink);border-radius:50%;font-weight:400;font-size:20px;letter-spacing:0;transition:.2s}
-.list button[aria-pressed=true]::after{background:var(--ink);color:var(--teal)}
+/* Choices: pills that fill blue when picked */
+.list{display:grid;gap:10px;margin-top:20px}
+.list button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:66px;padding:10px 10px 10px 24px;background:#fff;border:2px solid var(--ink);border-radius:60px;text-align:left;text-transform:capitalize;font-weight:700;font-size:clamp(17px,4.8vw,24px);letter-spacing:-.025em;line-height:1.1;transition:background .15s,color .15s,border-color .15s}
+.list button::after{content:"→";flex:none;width:42px;height:42px;line-height:40px;text-align:center;border:1.5px solid var(--ink);border-radius:50%;font-weight:400;font-size:20px;letter-spacing:0}
+.list button[aria-pressed=true],.list button:active{background:var(--fill);border-color:var(--fill);color:#fff}
+.list button[aria-pressed=true]::after,.list button:active::after{background:#fff;border-color:#fff;color:var(--fill)}
 /* Hover only with a mouse, so a tap doesn't leave the next step looking pre-selected */
-@media (hover:hover){.list button:hover::after{background:var(--ink);color:var(--teal)}}
+@media (hover:hover){.list button:hover{border-color:var(--fill)}}
+
 .cta{display:block;width:100%;margin-top:22px;padding:17px;border:0;border-radius:10px;background:var(--teal);color:var(--ink);font-weight:700;text-transform:uppercase;text-align:center;text-decoration:none}
 .back{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;padding:8px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}

@@ -4,6 +4,7 @@
   const answers = {};
   const steps = [...document.querySelectorAll(".step")];
   let current = 1;
+  let advance; // pending move to the next step
 
   const conditions = {
     pool: ["Rough, stained or flaking", "Cracked or leaking", "Looks dated", "Not sure"],
@@ -23,6 +24,7 @@
   if (cfg.privacyUrl) { $("#privacy").href = cfg.privacyUrl; $("#privacyWrap").hidden = false; }
 
   function show(n) {
+    clearTimeout(advance);
     current = n;
     steps.forEach((s) => (s.hidden = +s.dataset.step !== n));
     const bar = $("#progress");
@@ -67,7 +69,9 @@
       group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === btn));
       // One question per step, so a tap moves straight on
       if (key === "project" && changed) setConditions();
-      go(current + 1);
+      // Hold briefly so the blue fill is seen; a second tap just replaces the choice
+      clearTimeout(advance);
+      advance = setTimeout(() => go(current + 1), 350);
     });
   });
 
