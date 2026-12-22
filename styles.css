@@ -12,8 +12,8 @@ header{padding-top:22px;text-align:center}
 
 .hero{text-align:center;margin:28px 0 26px}
 .hero p{font-weight:700;font-size:18px}
-.big{font-weight:300;text-transform:uppercase;letter-spacing:-.035em;line-height:1.02;font-size:clamp(26px,7vw,42px);margin:10px 0 14px}
-.big strong{display:block;font-weight:700;color:var(--teal)}
+.big{font-weight:300;text-transform:capitalize;letter-spacing:-.035em;line-height:1.02;font-size:clamp(26px,7vw,42px);margin:10px 0 14px}
+.big strong{display:block;text-wrap:balance;font-weight:700;color:var(--teal)}
 .hero .lede{font-weight:400;font-size:16px;color:#aebcc3}
 
 .card{background:#fff;color:var(--ink);border-radius:24px;padding:26px 20px}
@@ -23,7 +23,7 @@ header{padding-top:22px;text-align:center}
 .progress i{flex:1;height:6px;border-radius:4px;background:var(--line)}
 .progress i.on{background:var(--accent)}
 
-h1{font-weight:700;font-size:clamp(22px,6vw,30px);line-height:1.15;letter-spacing:-.025em;outline:none}
+h1{font-weight:700;font-size:clamp(22px,6vw,30px);line-height:1.15;letter-spacing:-.025em;outline:none;text-transform:capitalize;text-wrap:balance}
 h2{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin:24px 0 10px}
 .sub{color:var(--mute);margin:14px 0 18px}
 .sub b{color:#0b7480;font-weight:700}
@@ -36,7 +36,7 @@ button{cursor:pointer}
 
 /* Choices: bold list with thin dividers */
 .list{border-top:2px solid var(--ink);margin-top:20px}
-.list button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:20px 4px;text-align:left;text-transform:uppercase;font-weight:700;font-size:clamp(17px,4.8vw,24px);letter-spacing:-.025em;line-height:1.05;min-height:76px}
+.list button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:20px 4px;text-align:left;text-transform:capitalize;font-weight:700;font-size:clamp(17px,4.8vw,24px);letter-spacing:-.025em;line-height:1.05;min-height:76px}
 .list button::after{content:"→";flex:none;width:42px;height:42px;line-height:40px;text-align:center;border:1.5px solid var(--ink);border-radius:50%;font-weight:400;font-size:20px;letter-spacing:0;transition:.2s}
 .list button[aria-pressed=true]::after{background:var(--ink);color:var(--teal)}
 /* Hover only with a mouse, so a tap doesn't leave the next step looking pre-selected */
