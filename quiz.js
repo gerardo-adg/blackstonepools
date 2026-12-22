@@ -30,6 +30,7 @@
     const bar = $("#progress");
     bar.hidden = n > 4;
     $("#hero").hidden = n > 4;
+    $("#quick").hidden = n > 4;
     bar.setAttribute("aria-valuenow", Math.min(n, 4));
     $("#stepLabel").textContent = `Step ${Math.min(n, 4)} of 4`;
     bar.querySelectorAll("i").forEach((el, i) => el.classList.toggle("on", i < n));

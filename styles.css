@@ -10,13 +10,13 @@ header,main,footer{width:100%;max-width:680px;margin:0 auto;padding-left:20px;pa
 header{padding-top:22px;text-align:center}
 .logo{width:200px;height:auto}
 
-.hero{text-align:center;margin:28px 0 26px}
+.hero{text-align:center;margin:28px 0 22px}
 .hero p{font-weight:700;font-size:18px;text-wrap:balance}
-.big{font-weight:300;text-transform:uppercase;letter-spacing:-.035em;line-height:1.02;font-size:clamp(26px,7vw,42px);margin:10px 0 14px}
+.big{font-weight:300;text-transform:uppercase;letter-spacing:-.035em;line-height:1.02;font-size:clamp(26px,7vw,42px);margin-top:10px}
 .big strong{display:block;text-wrap:balance;font-weight:700;color:var(--teal)}
-.hero .lede{font-weight:400;font-size:16px;color:#aebcc3}
 
 .card{background:#fff;color:var(--ink);border-radius:24px;padding:26px 20px}
+.quick{text-align:center;font-size:13px;font-weight:500;color:var(--mute);margin:-8px 0 12px}
 .progress{display:flex;margin-bottom:22px}
 .progress span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .progress div{display:flex;gap:6px;flex:1}
@@ -69,4 +69,4 @@ footer{margin-top:36px;padding-bottom:28px;text-align:center;font-size:12px;colo
 footer a{color:inherit}
 
 /* Phones: smaller logo and tighter spacing so the headline and form sit higher */
-@media (max-width:560px){header{padding-top:14px}.logo{width:132px}.hero{margin:12px 0 20px}.hero p{font-size:16px}}
+@media (max-width:560px){header{padding-top:14px}.logo{width:132px}.hero{margin:12px 0 18px}.hero p{font-size:16px}}
