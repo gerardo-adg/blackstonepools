@@ -11,7 +11,7 @@ header{padding-top:22px;text-align:center}
 .logo{width:200px;height:auto}
 
 .hero{text-align:center;margin:28px 0 26px}
-.hero p{font-weight:700;font-size:18px}
+.hero p{font-weight:700;font-size:18px;text-wrap:balance}
 .big{font-weight:300;text-transform:uppercase;letter-spacing:-.035em;line-height:1.02;font-size:clamp(26px,7vw,42px);margin:10px 0 14px}
 .big strong{display:block;text-wrap:balance;font-weight:700;color:var(--teal)}
 .hero .lede{font-weight:400;font-size:16px;color:#aebcc3}
