@@ -13,7 +13,7 @@ header{padding-top:22px;text-align:center}
 .hero{text-align:center;margin:28px 0 22px}
 .hero p{font-weight:700;font-size:18px;text-wrap:balance}
 .big{font-weight:300;text-transform:uppercase;letter-spacing:-.035em;line-height:1.02;font-size:clamp(26px,7vw,42px);margin-top:10px}
-.hero .lede{margin-top:12px;color:#aebcc3}
+.hero .lede{margin-top:12px;font-weight:400;font-size:16px;color:#aebcc3}
 .big strong{display:block;text-wrap:balance;font-weight:700;color:var(--teal)}
 
 .card{background:#fff;color:var(--ink);border-radius:24px;padding:26px 20px}
