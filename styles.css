@@ -13,10 +13,10 @@ header{padding-top:22px;text-align:center}
 .hero{text-align:center;margin:28px 0 22px}
 .hero p{font-weight:700;font-size:18px;text-wrap:balance}
 .big{font-weight:300;text-transform:uppercase;letter-spacing:-.035em;line-height:1.02;font-size:clamp(26px,7vw,42px);margin-top:10px}
+.hero .lede{margin-top:12px;color:#aebcc3}
 .big strong{display:block;text-wrap:balance;font-weight:700;color:var(--teal)}
 
 .card{background:#fff;color:var(--ink);border-radius:24px;padding:26px 20px}
-.quick{text-align:center;font-size:13px;font-weight:500;color:var(--mute);margin:-8px 0 12px}
 .progress{display:flex;margin-bottom:22px}
 .progress span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .progress div{display:flex;gap:6px;flex:1}
@@ -59,8 +59,6 @@ input[aria-invalid=true]{border-color:#b3261e}
 
 blockquote{margin-top:24px;border-left:3px solid var(--accent);padding-left:14px;font-weight:300;font-size:20px}
 cite{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:4px}
-.trust{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:22px;font-size:13px;color:var(--mute)}
-.trust li::before{content:"✓ ";color:var(--accent)}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ba figure{position:relative}
 .ba img{width:100%;height:auto;display:block;border-radius:10px}
