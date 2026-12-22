@@ -36,17 +36,15 @@ button{cursor:pointer}
 
 /* Choices: bold list with thin dividers */
 .list{border-top:2px solid var(--ink);margin-top:20px}
-h2+.list{margin-top:0}
 .list button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:20px 4px;text-align:left;text-transform:uppercase;font-weight:700;font-size:clamp(21px,6vw,30px);letter-spacing:-.035em;line-height:1.05}
 .list button::after{content:"→";flex:none;width:42px;height:42px;line-height:40px;text-align:center;border:1.5px solid var(--ink);border-radius:50%;font-weight:400;font-size:20px;letter-spacing:0;transition:.2s}
-.list button:hover::after,.list button[aria-pressed=true]::after{background:var(--ink);color:var(--teal)}
-/* Step 2: same list, smaller, with a tick instead of an arrow */
-.list.small button{padding:11px 4px;font-size:16px;letter-spacing:-.02em;min-height:52px}
-.list.small button::after{content:"";width:26px;height:26px;line-height:23px;font-size:14px}
-.list.small button[aria-pressed=true]::after{content:"✓"}
+.list button[aria-pressed=true]::after{background:var(--ink);color:var(--teal)}
+/* Hover only with a mouse, so a tap doesn't leave the next step looking pre-selected */
+@media (hover:hover){.list button:hover::after{background:var(--ink);color:var(--teal)}}
+/* Longer answers get a smaller size */
+.list.long button{font-size:clamp(17px,4.8vw,24px);letter-spacing:-.025em;min-height:76px}
 
 .cta{display:block;width:100%;margin-top:22px;padding:17px;border:0;border-radius:10px;background:var(--teal);color:var(--ink);font-weight:700;text-transform:uppercase;text-align:center;text-decoration:none}
-.cta:disabled{opacity:.35;cursor:default}
 .back{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;padding:8px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 

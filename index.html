@@ -21,9 +21,9 @@
   </div>
 
   <div class="card">
-  <div class="progress" id="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
-    <span id="stepLabel">Step 1 of 3</span>
-    <div><i></i><i></i><i></i></div>
+  <div class="progress" id="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+    <span id="stepLabel">Step 1 of 4</span>
+    <div><i></i><i></i><i></i><i></i></div>
   </div>
 
   <!-- STEP 1 -->
@@ -44,26 +44,26 @@
 
   <!-- STEP 2 -->
   <section class="step" data-step="2" hidden>
-    <h1 tabindex="-1">How soon do you want to be swimming?</h1>
-    <p class="sub">Winter is a good time to plan, so you're not waiting on your pool in summer.</p>
-
-    <h2 id="conditionTitle">What shape is your pool in?</h2>
-    <div class="list small" data-q="condition"></div>
-
-    <h2>When would you like to start?</h2>
-    <div class="list small" data-q="timeline">
-      <button type="button" data-v="As soon as possible">As soon as possible</button>
-      <button type="button" data-v="Ready before summer 2027">Ready before summer</button>
-      <button type="button" data-v="Later in 2027">Later in 2027</button>
-      <button type="button" data-v="Just researching">Just researching</button>
-    </div>
-
-    <button type="button" class="cta" id="next" disabled>Continue</button>
+    <h1 tabindex="-1" id="conditionTitle">What shape is your pool in?</h1>
+    <div class="list long" data-q="condition"></div>
     <button type="button" class="back">Back</button>
   </section>
 
   <!-- STEP 3 -->
   <section class="step" data-step="3" hidden>
+    <h1 tabindex="-1">How soon do you want to be swimming?</h1>
+    <p class="sub">Winter is a good time to plan, so you're not waiting on your pool in summer.</p>
+    <div class="list long" data-q="timeline">
+      <button type="button" data-v="As soon as possible">As soon as possible</button>
+      <button type="button" data-v="Ready before summer 2027">Ready before summer</button>
+      <button type="button" data-v="Later in 2027">Later in 2027</button>
+      <button type="button" data-v="Just researching">Just researching</button>
+    </div>
+    <button type="button" class="back">Back</button>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-step="4" hidden>
     <h1 tabindex="-1">Last step. Where can we reach you?</h1>
     <p class="sub">We'll contact you to set up your <b>free estimate</b>.</p>
 
@@ -83,7 +83,7 @@
   </section>
 
   <!-- THANK YOU -->
-  <section class="step" data-step="4" hidden>
+  <section class="step" data-step="5" hidden>
     <h1 tabindex="-1">You're all set. Talk soon.</h1>
     <p class="sub">Thanks<span id="who"></span>. We got your request and we'll reach out about your free estimate.</p>
     <p class="preview" id="preview" hidden>Preview mode: no lead was sent. Add your webhook URL in <code>config.js</code>.</p>

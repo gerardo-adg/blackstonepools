@@ -26,13 +26,13 @@
     current = n;
     steps.forEach((s) => (s.hidden = +s.dataset.step !== n));
     const bar = $("#progress");
-    bar.hidden = n > 3;
-    $("#hero").hidden = n > 3;
-    bar.setAttribute("aria-valuenow", Math.min(n, 3));
-    $("#stepLabel").textContent = `Step ${Math.min(n, 3)} of 3`;
+    bar.hidden = n > 4;
+    $("#hero").hidden = n > 4;
+    bar.setAttribute("aria-valuenow", Math.min(n, 4));
+    $("#stepLabel").textContent = `Step ${Math.min(n, 4)} of 4`;
     bar.querySelectorAll("i").forEach((el, i) => el.classList.toggle("on", i < n));
     // From step 2 on, start at the form so phones don't show the headline again
-    if (n === 2 || n === 3) $(".card").scrollIntoView();
+    if (n > 1 && n < 5) $(".card").scrollIntoView();
     else scrollTo(0, 0);
     steps[n - 1].querySelector("h1").focus({ preventScroll: true });
   }
@@ -40,7 +40,7 @@
   history.replaceState({ step: 1 }, "");
   addEventListener("popstate", (e) => {
     const n = (e.state && e.state.step) || 1;
-    show(answers.sent ? 4 : n);
+    show(answers.sent ? 5 : n);
   });
   document.querySelectorAll(".back").forEach((b) => b.addEventListener("click", () => history.back()));
 
@@ -65,14 +65,11 @@
       const changed = answers[key] !== btn.dataset.v;
       answers[key] = btn.dataset.v;
       group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === btn));
-      if (key === "project") {
-        if (changed) setConditions();
-        go(2);
-      }
-      $("#next").disabled = !(answers.condition && answers.timeline);
+      // One question per step, so a tap moves straight on
+      if (key === "project" && changed) setConditions();
+      go(current + 1);
     });
   });
-  $("#next").addEventListener("click", () => go(3));
 
   $("#lead").addEventListener("input", (e) => {
     e.target.removeAttribute("aria-invalid");
@@ -127,7 +124,7 @@
       }
       answers.sent = true;
       $("#who").textContent = ", " + data.name.trim().split(/\s+/)[0];
-      go(4);
+      go(5);
     } catch {
       error.textContent = "That didn't send. Please try again, or call or text (530) 441-2230.";
       error.hidden = false;
