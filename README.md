@@ -15,4 +15,4 @@ Host the folder as-is on any static host (Netlify, Vercel, Cloudflare Pages).
 
 Confirmed: phone (530) 441-2230, CSLB #1112947, and use of the photos from blkstonepools.com.
 
-No offer, discount, financing or guarantee is mentioned until the client confirms one.
+The top bar says "Financing available" (confirm with the client that financing is offered). No offer, discount or guarantee is mentioned.
