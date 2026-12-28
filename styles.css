@@ -63,7 +63,12 @@ label:has([aria-invalid=true]){color:#b3261e}
 .ba figure{position:relative}
 .ba img{width:100%;height:auto;display:block;border-radius:10px}
 .ba figcaption{position:absolute;left:8px;bottom:8px;background:var(--ink);color:#fff;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:700;text-transform:uppercase}
-.topbar{background:var(--teal);color:var(--ink);text-align:center;padding:10px 16px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.topbar{background:var(--teal);color:var(--ink);overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.ticker{display:flex;width:max-content;animation:ticker 40s linear infinite}
+.ticker div{display:flex}
+.ticker span::after{content:"★";margin:0 18px}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker{animation:none}}
 /* Customer reviews, under the form */
 .work,.reviews{margin-top:44px;text-align:center}
 /* Carousels: swipe on phones, arrows everywhere */
