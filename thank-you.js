@@ -6,7 +6,7 @@
   try { lead = JSON.parse(sessionStorage.getItem("lead")); } catch {}
   if (!lead) return;
   document.querySelector("#who").textContent = ", " + lead.name;
-  if (!cfg.webhookUrl) document.querySelector("#preview").hidden = false;
+  if (!lead.sent) document.querySelector("#preview").hidden = false;
   // Count the lead once: not on refresh, and not for people who just open this page
   if (lead.sent && window.fbq) {
     fbq("track", "Lead", { content_name: lead.project });

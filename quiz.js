@@ -106,16 +106,23 @@
       .forEach((k) => params.has(k) && payload.set(k, params.get(k)));
 
     try {
-      if (cfg.webhookUrl) {
-        const res = await fetch(cfg.webhookUrl, { method: "POST", body: payload });
+      // Netlify Forms keeps a copy on the host; the webhook (if set) sends it to the CRM.
+      // The lead counts as received if either one accepts it.
+      const sends = [];
+      const post = (url, body) => fetch(url, { method: "POST", body }).then((res) => {
         if (!res.ok) throw new Error(res.status);
-      }
+      });
+      if (location.protocol !== "file:") sends.push(post("/", payload));
+      if (cfg.webhookUrl) sends.push(post(cfg.webhookUrl, payload));
+      const sent = sends.length > 0;
+      if (sent) await Promise.any(sends);
+
       // Kept in the browser, not the address bar, so no personal details end up in the URL
       try {
         sessionStorage.setItem("lead", JSON.stringify({
           name: data.name.trim().split(/\s+/)[0],
           project: answers.project,
-          sent: !!cfg.webhookUrl
+          sent
         }));
       } catch {}
       answers.sent = true;

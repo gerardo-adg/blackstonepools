@@ -1,5 +1,7 @@
 # Blackstone Pools quiz funnel
 
+Leads are saved by Netlify Forms (form name `estimate`; turn on form detection in Netlify and add an email notification). If `webhookUrl` is set in config.js they are also sent there.
+
 Static 4-step quiz: service (resurface, remodel, new build, not sure), pool condition, timing, contact details, then a separate thank-you page (thank-you.html), where the Meta Lead event fires.
 
 ## Run it
