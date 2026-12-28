@@ -11,16 +11,6 @@
     build: ["Empty yard, ready to go", "Yard needs clearing", "Replacing something there now", "Not sure"]
   };
 
-  // Meta Pixel (only loads once an ID is set)
-  if (cfg.metaPixelId) {
-    const q = window.fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
-    q.queue = []; q.loaded = true; q.version = "2.0"; window._fbq = q;
-    const s = document.createElement("script");
-    s.async = true; s.src = "https://connect.facebook.net/en_US/fbevents.js";
-    document.head.appendChild(s);
-    fbq("init", cfg.metaPixelId);
-    fbq("track", "PageView");
-  }
   if (cfg.privacyUrl) { $("#privacy").href = cfg.privacyUrl; $("#privacyWrap").hidden = false; }
 
   function show(n) {
@@ -28,22 +18,19 @@
     current = n;
     steps.forEach((s) => (s.hidden = +s.dataset.step !== n));
     const bar = $("#progress");
-    bar.hidden = n > 4;
-    $("#hero").hidden = n > 4;
-    bar.setAttribute("aria-valuenow", Math.min(n, 4));
-    $("#stepLabel").textContent = `Step ${Math.min(n, 4)} of 4`;
+    bar.setAttribute("aria-valuenow", n);
+    $("#stepLabel").textContent = `Step ${n} of 4`;
     bar.querySelectorAll("i").forEach((el, i) => el.classList.toggle("on", i < n));
     // From step 2 on, start at the form so phones don't show the headline again
-    if (n > 1 && n < 5) $(".card").scrollIntoView();
+    if (n > 1) $(".card").scrollIntoView();
     else scrollTo(0, 0);
     steps[n - 1].querySelector("h1").focus({ preventScroll: true });
   }
   const go = (n) => { history.pushState({ step: n }, ""); show(n); };
   history.replaceState({ step: 1 }, "");
-  addEventListener("popstate", (e) => {
-    const n = (e.state && e.state.step) || 1;
-    show(answers.sent ? 5 : n);
-  });
+  addEventListener("popstate", (e) => show((e.state && e.state.step) || 1));
+  // Coming back from the thank-you page starts a fresh form
+  addEventListener("pageshow", (e) => { if (e.persisted && answers.sent) location.reload(); });
   document.querySelectorAll(".back").forEach((b) => b.addEventListener("click", () => history.back()));
 
   function setConditions() {
@@ -73,22 +60,6 @@
       clearTimeout(advance);
       advance = setTimeout(() => go(current + 1), 350);
     });
-  });
-
-  document.querySelectorAll(".carousel").forEach((carousel) => {
-    const track = carousel.querySelector(".track");
-    const [prev, next] = carousel.querySelectorAll(".arrows button");
-    const update = () => {
-      prev.disabled = track.scrollLeft < 4;
-      next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4;
-    };
-    carousel.querySelectorAll(".arrows button").forEach((b) => b.addEventListener("click", () => {
-      const slide = track.firstElementChild.offsetWidth + 10; // 10px gap
-      track.scrollBy({ left: slide * b.dataset.dir, behavior: "smooth" });
-    }));
-    track.addEventListener("scroll", update, { passive: true });
-    addEventListener("resize", update);
-    update();
   });
 
   $("#lead").addEventListener("input", (e) => {
@@ -138,13 +109,17 @@
       if (cfg.webhookUrl) {
         const res = await fetch(cfg.webhookUrl, { method: "POST", body: payload });
         if (!res.ok) throw new Error(res.status);
-        if (window.fbq) fbq("track", "Lead", { content_name: answers.project });
-      } else {
-        $("#preview").hidden = false;
       }
+      // Kept in the browser, not the address bar, so no personal details end up in the URL
+      try {
+        sessionStorage.setItem("lead", JSON.stringify({
+          name: data.name.trim().split(/\s+/)[0],
+          project: answers.project,
+          sent: !!cfg.webhookUrl
+        }));
+      } catch {}
       answers.sent = true;
-      $("#who").textContent = ", " + data.name.trim().split(/\s+/)[0];
-      go(5);
+      location.assign("thank-you.html");
     } catch {
       error.textContent = "That didn't send. Please try again, or call or text (530) 441-2230.";
       error.hidden = false;

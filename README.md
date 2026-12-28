@@ -1,6 +1,6 @@
 # Blackstone Pools quiz funnel
 
-Static 4-step quiz: service (resurface, remodel, new build, not sure), pool condition, timing, contact details, then a thank-you screen.
+Static 4-step quiz: service (resurface, remodel, new build, not sure), pool condition, timing, contact details, then a separate thank-you page (thank-you.html), where the Meta Lead event fires.
 
 ## Run it
     python3 -m http.server 8000
